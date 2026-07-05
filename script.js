@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'mentole-theme';
 
   const savedTheme = localStorage.getItem(STORAGE_KEY);
-  const initialTheme = savedTheme || 'dark';
+  const initialTheme = savedTheme || 'light';
   html.setAttribute('data-theme', initialTheme);
 
   themeToggle?.addEventListener('click', () => {

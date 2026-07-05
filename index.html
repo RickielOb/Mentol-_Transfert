@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mentolé Transfert — Transfert d'argent Gabon ↔ Maroc</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta name="description" content="Mentolé Transfert : Envoyez de l'argent entre le Gabon et le Maroc rapidement, simplement et en toute sécurité. Taux avantageux, réception en 24h." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Image Texture -->
+  <div class="bg-texture"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand" aria-label="Mentolé Transfert Accueil">
+        <img src="logo.png" alt="Mentolé Transfert" class="brand-logo" />
+      </a>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
+          <i class="ph ph-sun icon-sun"></i>
+          <i class="ph ph-moon icon-moon"></i>
+        </button>
+        <a href="#calculator" class="nav-cta">Envoyer</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="home">
+    <div class="wrapper">
+      <div class="hero-grid">
+        
+        <!-- Left: Text -->
+        <div class="hero-content">
+
+          <h1 class="hero-heading">
+            Envoyez de l'argent<br/>
+            du <span class="text-accent">Gabon</span> au <span class="text-accent">Maroc</span>
+          </h1>
+          <p class="hero-desc">
+            Rejoignez des centaines de clients qui font confiance à Mentolé Transfert pour envoyer de l'argent à leurs proches. Sécurisé, rapide, et sans frais cachés.
+          </p>
+          
+          <div class="trust-section">
+            <div class="trust-indicators">
+              <div class="trust-item">
+                <i class="ph-fill ph-users"></i>
+                <div>
+                  <strong>150+</strong>
+                  <span>Clients satisfaits</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <i class="ph-fill ph-clock-countdown"></i>
+                <div>
+                  <strong>&lt; 24h</strong>
+                  <span>Délai maximum</span>
+                </div>
+              </div>
+              <div class="trust-item">
+                <i class="ph-fill ph-shield-check"></i>
+                <div>
+                  <strong>100%</strong>
+                  <span>Sécurisé</span>
+                </div>
+              </div>
+            </div>
+            <img
+              src="hero-woman.png"
+              alt="Femme satisfaite tenant des billets"
+              class="hero-woman-img"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Calculator & Image -->
+        <div class="hero-visual" id="calculator">
+          <!-- Unsplash Image Background -->
+          <img 
+            src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" 
+            alt="Femme africaine souriante utilisant un smartphone" 
+            class="hero-image"
+          />
+          <div class="image-overlay"></div>
+
+          <!-- Calculator floating on image -->
+          <div class="calc card-glass" id="calcCard">
+            <!-- Direction bar -->
+            <div class="calc-direction">
+              <div class="calc-dir-info" id="dirInfo">
+                <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="calc-flag" />
+                <span id="dirFrom">Gabon (XAF)</span>
+                <i class="ph-bold ph-arrow-right calc-dir-arrow"></i>
+                <img src="https://flagcdn.com/w40/ma.png" alt="Maroc" class="calc-flag" />
+                <span id="dirTo">Maroc (MAD)</span>
+              </div>
+              <button class="calc-swap" id="swapBtn" aria-label="Inverser le sens">
+                <i class="ph-bold ph-arrows-left-right"></i>
+              </button>
+            </div>
+
+            <!-- Input: Send -->
+            <div class="calc-field">
+              <label class="calc-label" id="sendLabel">Vous envoyez</label>
+              <div class="calc-input-wrap">
+                <img src="https://flagcdn.com/w40/ga.png" alt="" class="calc-input-flag" id="sendFlagImg"/>
+                <input type="number" id="sendAmount" class="calc-input" placeholder="0" min="0" inputmode="decimal"/>
+                <span class="calc-currency" id="sendCurr">XAF</span>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="calc-divider">
+              <span class="calc-divider-line"></span>
+              <span class="calc-divider-dot">
+                <i class="ph-bold ph-arrow-down"></i>
+              </span>
+              <span class="calc-divider-line"></span>
+            </div>
+
+            <!-- Input: Receive -->
+            <div class="calc-field">
+              <label class="calc-label" id="receiveLabel">Le destinataire reçoit</label>
+              <div class="calc-input-wrap">
+                <img src="https://flagcdn.com/w40/ma.png" alt="" class="calc-input-flag" id="recvFlagImg"/>
+                <input type="number" id="receiveAmount" class="calc-input" placeholder="0" min="0" inputmode="decimal"/>
+                <span class="calc-currency" id="recvCurr">MAD</span>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="calc-summary" id="calcSummary" style="display:none;">
+              <div class="calc-summary-row">
+                <span>Taux appliqué</span>
+                <strong id="rateText">1 XAF = 0,0144 MAD</strong>
+              </div>
+              <div class="calc-summary-row calc-summary-total">
+                <span>Montant reçu</span>
+                <strong id="sumTo">—</strong>
+              </div>
+            </div>
+
+            <!-- WhatsApp CTA -->
+            <a href="https://wa.me/212779337227" id="waBtn" target="_blank" class="btn btn-whatsapp btn-block">
+              <i class="ph-fill ph-whatsapp-logo"></i>
+              Demander le transfert
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section" id="how-it-works">
+    <div class="wrapper">
+      <div class="section-head">
+        <span class="section-tag">Processus</span>
+        <h2 class="section-heading">Simple comme 1, 2, 3</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <i class="ph-duotone ph-calculator"></i>
+          </div>
+          <h3 class="step-title">Simulez le montant</h3>
+          <p class="step-desc">Entrez le montant et voyez exactement ce que votre destinataire recevra. Aucun frais caché.</p>
+        </div>
+        <div class="step-connector-h"></div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <i class="ph-duotone ph-chats-circle"></i>
+          </div>
+          <h3 class="step-title">Confirmez sur WhatsApp</h3>
+          <p class="step-desc">Un clic suffit pour envoyer votre demande et obtenir une confirmation instantanée.</p>
+        </div>
+        <div class="step-connector-h"></div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <i class="ph-duotone ph-check-circle"></i>
+          </div>
+          <h3 class="step-title">Réception rapide</h3>
+          <p class="step-desc">Votre destinataire reçoit les fonds sur son compte bancaire marocain en toute sécurité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NETWORK / PARTNERS ===== -->
+  <section class="section bg-light" id="partners">
+    <div class="wrapper">
+      <div class="section-head">
+        <span class="section-tag">Réseau</span>
+        <h2 class="section-heading">Partenaires de confiance</h2>
+      </div>
+
+      <div class="network">
+        <!-- Send side -->
+        <div class="network-group">
+          <div class="network-label">
+            <i class="ph-bold ph-export"></i> Envoi — Gabon
+          </div>
+          <div class="network-card card-glass">
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.KJPMi5JzpbmEUHAlLDqxzwHaGS?rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="Airtel Money" class="network-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="network-fallback" style="display:none;">
+              <span style="color:#FF0000;font-weight:800;">airtel money</span>
+            </div>
+            <div class="network-info">
+              <strong>Airtel Money</strong>
+              <span>NGANDOUNOU BONG Gerflot</span>
+              <span>+241 77 51 83 21</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="network-connector">
+          <span class="network-connector-line"></span>
+          <span class="network-connector-icon card-glass">
+            <i class="ph-bold ph-arrows-left-right"></i>
+          </span>
+          <span class="network-connector-line"></span>
+        </div>
+
+        <!-- Receive side -->
+        <div class="network-group">
+          <div class="network-label">
+            <i class="ph-bold ph-download-simple"></i> Réception — Maroc
+          </div>
+          <div class="network-banks">
+            <a class="bank-chip card-glass" href="#">
+              <div class="bank-chip-logo">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3rvg0MgC3KISXbJCjxdQwqQu-1xTY7fSLGFUEZX97TTDBryI_BUNCSDXHwDguPm8K11ki1ojOXVShAYKjjKkHP9puKM7zuNkXQBmsXBoT3y8dmCa9vsp8faa7d4zfx3BB2j_RpBx7lzlE7W8thaoSuyggUCDSnC8vOHg73buenkv-uAphI7lbfP1Qpw/w1200-h630-p-k-no-nu/Banque-populaire.png" alt="Banque Populaire" class="bank-logo"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
+                <span class="bank-fallback" style="display:none;background:#009B3A;">BP</span>
+              </div>
+              <span class="bank-chip-name">Banque Populaire</span>
+            </a>
+            <a class="bank-chip card-glass" href="#">
+              <div class="bank-chip-logo">
+                <img src="https://www.companieshistory.com/wp-content/uploads/2013/08/Attijariwafa-Bank.png" alt="Attijariwafa Bank" class="bank-logo"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
+                <span class="bank-fallback" style="display:none;background:#C1272D;">AW</span>
+              </div>
+              <span class="bank-chip-name">Attijariwafa Bank</span>
+            </a>
+            <a class="bank-chip card-glass" href="#">
+              <div class="bank-chip-logo">
+                <img src="https://laquotidienne.ma/uploads/actualites/cih_logo.jpg" alt="CIH Bank" class="bank-logo"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
+                <span class="bank-fallback" style="display:none;background:#0A2DFF;">CIH</span>
+              </div>
+              <span class="bank-chip-name">CIH Bank</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section class="section" id="reviews">
+    <div class="wrapper">
+      <div class="section-head">
+        <span class="section-tag">Témoignages</span>
+        <h2 class="section-heading">Ils nous font confiance</h2>
+      </div>
+      
+      <div class="reviews-track" id="reviewsScroller">
+        
+        <div class="review card-glass">
+          <div class="review-header">
+            <!-- Unsplash Portrait -->
+            <img class="review-avatar-img" src="https://www.neohospital.com/static/media/userreview.39d45d1d2f9b10f513aa.png" alt="Amine K." />
+            <div class="review-meta">
+              <strong>Amine K.</strong>
+              <span>Casablanca, Maroc</span>
+            </div>
+            <div class="review-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+          </div>
+          <p class="review-body">"Service rapide et fiable ! J'ai envoyé de l'argent de Libreville à Casablanca en moins de 2 heures. Le taux est très transparent. Je recommande vivement !"</p>
+        </div>
+        
+        <div class="review card-glass">
+          <div class="review-header">
+            <!-- Unsplash Portrait -->
+            <img class="review-avatar-img" src="https://cdn.pixabay.com/photo/2020/07/01/12/58/icon-5359554_1280.png" alt="Leila B." />
+            <div class="review-meta">
+              <strong>Leila B.</strong>
+              <span>Libreville, Gabon</span>
+            </div>
+            <div class="review-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+          </div>
+          <p class="review-body">"Très bonne expérience. Le processus est super simple et la réponse sur WhatsApp est immédiate. Merci beaucoup Mentolé Transfert !"</p>
+        </div>
+
+        <div class="review card-glass">
+          <div class="review-header">
+            <!-- Unsplash Portrait -->
+            <img class="review-avatar-img" src="https://www.neohospital.com/static/media/userreview.39d45d1d2f9b10f513aa.png" alt="Marc T." />
+            <div class="review-meta">
+              <strong>Marc T.</strong>
+              <span>Libreville, Gabon</span>
+            </div>
+            <div class="review-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+          </div>
+          <p class="review-body">"C'est de loin le moyen le plus sûr et le plus rapide pour envoyer de l'argent. Je suis toujours satisfait de leur service client."</p>
+        </div>
+
+      </div>
+      <div class="reviews-dots" id="reviewsDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section" id="contact">
+    <div class="wrapper">
+      <div class="section-head">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-heading">Besoin d'aide ?</h2>
+      </div>
+      <div class="contact-cards">
+        <a href="https://wa.me/212779337227" target="_blank" class="contact-card card-glass">
+          <div class="contact-badge contact-badge-wa">
+            <i class="ph-fill ph-whatsapp-logo" style="font-size: 24px;"></i>
+          </div>
+          <div class="contact-text">
+            <small>WhatsApp · Maroc</small>
+            <strong>+212 779 337 227</strong>
+          </div>
+          <i class="ph-bold ph-arrow-right contact-arrow"></i>
+        </a>
+        <a href="tel:+24177518321" class="contact-card card-glass">
+          <div class="contact-badge contact-badge-phone" style="background: transparent;">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.KJPMi5JzpbmEUHAlLDqxzwHaGS?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Airtel Money" style="width: 60px; height: 60px; object-fit: contain; border-radius: var(--radius-sm);" />
+          </div>
+          <div class="contact-text">
+            <small>Airtel Money · Gabon</small>
+            <strong>+241 77 51 83 21</strong>
+          </div>
+          <i class="ph-bold ph-arrow-right contact-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="wrapper">
+      <div class="footer-top">
+        <img src="logo.png" alt="Mentolé Transfert" class="brand-logo footer-logo" />
+        <p class="footer-tagline">L'excellence financière à votre portée</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Mentolé Transfert · Tous droits réservés</p>
+        <p>Réalisé par Rickiel Obiang</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB WhatsApp -->
+  <a href="https://wa.me/212779337227" target="_blank" class="fab" id="fabBtn" aria-label="WhatsApp">
+    <i class="ph-fill ph-whatsapp-logo"></i>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
